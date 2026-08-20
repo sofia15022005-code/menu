@@ -1,0 +1,201 @@
+/* === Дизайн-токены — тёплая домашняя палитра === */
+:root,
+[data-theme='light'] {
+  /* Поверхности — тёплый крем */
+  --color-bg: #faf7f2;
+  --color-surface: #fffdf9;
+  --color-surface-2: #f5f0e8;
+  --color-surface-offset: #efe9df;
+  --color-divider: #e5ddd0;
+  --color-border: #d9cfbe;
+
+  /* Текст */
+  --color-text: #2d2419;
+  --color-text-muted: #7a6d5b;
+  --color-text-faint: #b0a48f;
+  --color-text-inverse: #faf7f2;
+
+  /* Акцент — терракотовый */
+  --color-primary: #b8651a;
+  --color-primary-hover: #9a5214;
+  --color-primary-active: #7d4010;
+  --color-primary-highlight: #f0dcc4;
+
+  /* Дополнительные */
+  --color-accent-soft: #c8895a;
+  --color-herb: #5e7a3a;
+
+  /* Радиусы */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Тени */
+  --shadow-sm: 0 1px 3px rgba(120, 90, 40, 0.06);
+  --shadow-md: 0 4px 16px rgba(120, 90, 40, 0.08);
+  --shadow-lg: 0 12px 40px rgba(120, 90, 40, 0.12);
+
+  --transition-interactive: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  --content-narrow: 640px;
+  --content-default: 960px;
+  --content-wide: 1200px;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Manrope', 'Helvetica Neue', sans-serif;
+}
+
+[data-theme='dark'] {
+  --color-bg: #1a1612;
+  --color-surface: #221d17;
+  --color-surface-2: #2a241c;
+  --color-surface-offset: #2f281f;
+  --color-divider: #332b21;
+  --color-border: #443a2c;
+
+  --color-text: #e8e0d2;
+  --color-text-muted: #a8997f;
+  --color-text-faint: #6b5e48;
+  --color-text-inverse: #1a1612;
+
+  --color-primary: #d4894a;
+  --color-primary-hover: #e0a06a;
+  --color-primary-active: #c47434;
+  --color-primary-highlight: #3a2d20;
+
+  --color-accent-soft: #b07a4a;
+  --color-herb: #8fa860;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Системная тёмная тема, если пользователь не переключал вручную */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: #1a1612;
+    --color-surface: #221d17;
+    --color-surface-2: #2a241c;
+    --color-surface-offset: #2f281f;
+    --color-divider: #332b21;
+    --color-border: #443a2c;
+    --color-text: #e8e0d2;
+    --color-text-muted: #a8997f;
+    --color-text-faint: #6b5e48;
+    --color-text-inverse: #1a1612;
+    --color-primary: #d4894a;
+    --color-primary-hover: #e0a06a;
+    --color-primary-active: #c47434;
+    --color-primary-highlight: #3a2d20;
+    --color-accent-soft: #b07a4a;
+    --color-herb: #8fa860;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* === Базовые стили === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  min-height: 100dvh;
+  line-height: 1.6;
+  font-family: var(--font-body);
+  font-size: var(--text-base, 1rem);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+  line-height: 1.15;
+}
+
+p, li {
+  text-wrap: pretty;
+  max-width: 72ch;
+}
+
+::selection {
+  background: var(--color-primary-highlight);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+a, button, [role='button'], input, textarea, select {
+  transition:
+    color var(--transition-interactive),
+    background var(--transition-interactive),
+    border-color var(--transition-interactive),
+    box-shadow var(--transition-interactive);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
